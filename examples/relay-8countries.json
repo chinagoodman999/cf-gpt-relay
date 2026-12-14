@@ -1,0 +1,342 @@
+{
+ "log": {
+  "level": "warn",
+  "timestamp": true
+ },
+ "inbounds": [
+  {
+   "type": "vless",
+   "tag": "in-fr",
+   "listen": "0.0.0.0",
+   "listen_port": 20001,
+   "users": [
+    {
+     "uuid": "00000000-0000-0000-0000-000000000000"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "certificate_path": "/root/certs/cert.pem",
+    "key_path": "/root/certs/key.pem"
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "in-jp",
+   "listen": "0.0.0.0",
+   "listen_port": 20002,
+   "users": [
+    {
+     "uuid": "00000000-0000-0000-0000-000000000000"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "certificate_path": "/root/certs/cert.pem",
+    "key_path": "/root/certs/key.pem"
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "in-kr",
+   "listen": "0.0.0.0",
+   "listen_port": 20003,
+   "users": [
+    {
+     "uuid": "00000000-0000-0000-0000-000000000000"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "certificate_path": "/root/certs/cert.pem",
+    "key_path": "/root/certs/key.pem"
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "in-nl",
+   "listen": "0.0.0.0",
+   "listen_port": 20004,
+   "users": [
+    {
+     "uuid": "00000000-0000-0000-0000-000000000000"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "certificate_path": "/root/certs/cert.pem",
+    "key_path": "/root/certs/key.pem"
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "in-de",
+   "listen": "0.0.0.0",
+   "listen_port": 20005,
+   "users": [
+    {
+     "uuid": "00000000-0000-0000-0000-000000000000"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "certificate_path": "/root/certs/cert.pem",
+    "key_path": "/root/certs/key.pem"
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "in-ca",
+   "listen": "0.0.0.0",
+   "listen_port": 20006,
+   "users": [
+    {
+     "uuid": "00000000-0000-0000-0000-000000000000"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "certificate_path": "/root/certs/cert.pem",
+    "key_path": "/root/certs/key.pem"
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "in-sg",
+   "listen": "0.0.0.0",
+   "listen_port": 20007,
+   "users": [
+    {
+     "uuid": "00000000-0000-0000-0000-000000000000"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "certificate_path": "/root/certs/cert.pem",
+    "key_path": "/root/certs/key.pem"
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "in-us",
+   "listen": "0.0.0.0",
+   "listen_port": 20008,
+   "users": [
+    {
+     "uuid": "00000000-0000-0000-0000-000000000000"
+    }
+   ],
+   "tls": {
+    "enabled": true,
+    "certificate_path": "/root/certs/cert.pem",
+    "key_path": "/root/certs/key.pem"
+   }
+  }
+ ],
+ "outbounds": [
+  {
+   "type": "vless",
+   "tag": "out-fr",
+   "server": "104.21.3.31",
+   "server_port": 443,
+   "uuid": "00000000-0000-0000-0000-000000000000",
+   "tls": {
+    "enabled": true,
+    "server_name": "myapp.example.workers.dev",
+    "insecure": true
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/proxyip=109.199.122.5:443?ed=2560",
+    "headers": {
+     "Host": "myapp.example.workers.dev"
+    }
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "out-jp",
+   "server": "104.21.3.31",
+   "server_port": 443,
+   "uuid": "00000000-0000-0000-0000-000000000000",
+   "tls": {
+    "enabled": true,
+    "server_name": "myapp.example.workers.dev",
+    "insecure": true
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/proxyip=43.174.195.1:443?ed=2560",
+    "headers": {
+     "Host": "myapp.example.workers.dev"
+    }
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "out-kr",
+   "server": "104.21.3.31",
+   "server_port": 443,
+   "uuid": "00000000-0000-0000-0000-000000000000",
+   "tls": {
+    "enabled": true,
+    "server_name": "myapp.example.workers.dev",
+    "insecure": true
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/proxyip=131.186.26.94:443?ed=2560",
+    "headers": {
+     "Host": "myapp.example.workers.dev"
+    }
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "out-nl",
+   "server": "104.21.3.31",
+   "server_port": 443,
+   "uuid": "00000000-0000-0000-0000-000000000000",
+   "tls": {
+    "enabled": true,
+    "server_name": "myapp.example.workers.dev",
+    "insecure": true
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/proxyip=217.179.48.74:443?ed=2560",
+    "headers": {
+     "Host": "myapp.example.workers.dev"
+    }
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "out-de",
+   "server": "104.21.3.31",
+   "server_port": 443,
+   "uuid": "00000000-0000-0000-0000-000000000000",
+   "tls": {
+    "enabled": true,
+    "server_name": "myapp.example.workers.dev",
+    "insecure": true
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/proxyip=45.38.190.39:443?ed=2560",
+    "headers": {
+     "Host": "myapp.example.workers.dev"
+    }
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "out-ca",
+   "server": "104.21.3.31",
+   "server_port": 443,
+   "uuid": "00000000-0000-0000-0000-000000000000",
+   "tls": {
+    "enabled": true,
+    "server_name": "myapp.example.workers.dev",
+    "insecure": true
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/proxyip=35.182.59.30:443?ed=2560",
+    "headers": {
+     "Host": "myapp.example.workers.dev"
+    }
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "out-sg",
+   "server": "104.21.3.31",
+   "server_port": 443,
+   "uuid": "00000000-0000-0000-0000-000000000000",
+   "tls": {
+    "enabled": true,
+    "server_name": "myapp.example.workers.dev",
+    "insecure": true
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/proxyip=8.219.185.66:443?ed=2560",
+    "headers": {
+     "Host": "myapp.example.workers.dev"
+    }
+   }
+  },
+  {
+   "type": "vless",
+   "tag": "out-us",
+   "server": "104.21.3.31",
+   "server_port": 443,
+   "uuid": "00000000-0000-0000-0000-000000000000",
+   "tls": {
+    "enabled": true,
+    "server_name": "myapp.example.workers.dev",
+    "insecure": true
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/proxyip=45.63.62.4:443?ed=2560",
+    "headers": {
+     "Host": "myapp.example.workers.dev"
+    }
+   }
+  }
+ ],
+ "route": {
+  "rules": [
+   {
+    "inbound": [
+     "in-fr"
+    ],
+    "outbound": "out-fr"
+   },
+   {
+    "inbound": [
+     "in-jp"
+    ],
+    "outbound": "out-jp"
+   },
+   {
+    "inbound": [
+     "in-kr"
+    ],
+    "outbound": "out-kr"
+   },
+   {
+    "inbound": [
+     "in-nl"
+    ],
+    "outbound": "out-nl"
+   },
+   {
+    "inbound": [
+     "in-de"
+    ],
+    "outbound": "out-de"
+   },
+   {
+    "inbound": [
+     "in-ca"
+    ],
+    "outbound": "out-ca"
+   },
+   {
+    "inbound": [
+     "in-sg"
+    ],
+    "outbound": "out-sg"
+   },
+   {
+    "inbound": [
+     "in-us"
+    ],
+    "outbound": "out-us"
+   }
+  ]
+ }
+}
