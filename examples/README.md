@@ -67,6 +67,6 @@ INSTALL=1 ../scripts/setup-relay.sh
 VPS_IP=... UUID=... OUT=./sub.yaml ../scripts/gen-sub.sh
 ```
 
-**注意**：`RELAYS` 里的端口必须和 `NODES` 生成的端口一致，否则客户端连到的是别的国家。
+**注意**：`RELAYS` 里的端口必须和 `NODES` 生成的端口一致，否则客户端连到的是别的国家。上面的核对脚本可以复用。
 
 **Note**: the ports in `RELAYS` must match those produced by `NODES`, or the client will hit the wrong country.
