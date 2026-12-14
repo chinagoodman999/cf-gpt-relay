@@ -1,0 +1,132 @@
+proxies:
+  - name: "HK-Hy2 香港直连 最快"
+    type: hysteria2
+    server: 1.2.3.4
+    port: 8443
+    password: change-me
+    sni: www.bing.com
+    skip-cert-verify: true
+    udp: true
+  - name: "HK-Reality 香港Vision 抗探测"
+    type: vless
+    server: 1.2.3.4
+    port: 443
+    uuid: 00000000-0000-0000-0000-000000000000
+    tls: true
+    servername: www.microsoft.com
+    flow: xtls-rprx-vision
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: change-me
+      short-id: change-me
+    udp: true
+  - name: "HK-WS 香港WS直连 通用"
+    type: vless
+    server: 1.2.3.4
+    port: 8443
+    uuid: 00000000-0000-0000-0000-000000000000
+    tls: true
+    servername: hk.local
+    skip-cert-verify: true
+    network: ws
+    ws-opts:
+      path: /ray
+      headers:
+        Host: hk.local
+    udp: true
+  - name: "HK-AnyTLS 香港AnyTLS 抗封锁"
+    type: anytls
+    server: 1.2.3.4
+    port: 8445
+    password: change-me
+    sni: hk.local
+    skip-cert-verify: true
+    udp: true
+  - name: "CFRelay-SG 新加坡 中转"
+    type: vless
+    server: 1.2.3.4
+    port: 20007
+    uuid: 00000000-0000-0000-0000-000000000000
+    tls: true
+    servername: hk.local
+    skip-cert-verify: true
+    udp: true
+  - name: "CFRelay-KR 韩国 首尔 中转"
+    type: vless
+    server: 1.2.3.4
+    port: 20003
+    uuid: 00000000-0000-0000-0000-000000000000
+    tls: true
+    servername: hk.local
+    skip-cert-verify: true
+    udp: true
+  - name: "CFRelay-JP 日本 东京 中转"
+    type: vless
+    server: 1.2.3.4
+    port: 20002
+    uuid: 00000000-0000-0000-0000-000000000000
+    tls: true
+    servername: hk.local
+    skip-cert-verify: true
+    udp: true
+  - name: "CFRelay-US 美国 洛杉矶 中转"
+    type: vless
+    server: 1.2.3.4
+    port: 20008
+    uuid: 00000000-0000-0000-0000-000000000000
+    tls: true
+    servername: hk.local
+    skip-cert-verify: true
+    udp: true
+  - name: "CFRelay-FR 法国 巴黎 中转"
+    type: vless
+    server: 1.2.3.4
+    port: 20001
+    uuid: 00000000-0000-0000-0000-000000000000
+    tls: true
+    servername: hk.local
+    skip-cert-verify: true
+    udp: true
+  - name: "CFRelay-DE 德国 法兰克福 中转"
+    type: vless
+    server: 1.2.3.4
+    port: 20005
+    uuid: 00000000-0000-0000-0000-000000000000
+    tls: true
+    servername: hk.local
+    skip-cert-verify: true
+    udp: true
+  - name: "CFRelay-NL 荷兰 阿姆斯特丹 中转"
+    type: vless
+    server: 1.2.3.4
+    port: 20004
+    uuid: 00000000-0000-0000-0000-000000000000
+    tls: true
+    servername: hk.local
+    skip-cert-verify: true
+    udp: true
+  - name: "CFRelay-CA 加拿大 蒙特利尔 中转"
+    type: vless
+    server: 1.2.3.4
+    port: 20006
+    uuid: 00000000-0000-0000-0000-000000000000
+    tls: true
+    servername: hk.local
+    skip-cert-verify: true
+    udp: true
+proxy-groups:
+  - name: "手动选择"
+    type: select
+    proxies: ["HK-Hy2 香港直连 最快", "HK-Reality 香港Vision 抗探测", "HK-WS 香港WS直连 通用", "HK-AnyTLS 香港AnyTLS 抗封锁", "CFRelay-SG 新加坡 中转", "CFRelay-KR 韩国 首尔 中转", "CFRelay-JP 日本 东京 中转", "CFRelay-US 美国 洛杉矶 中转", "CFRelay-FR 法国 巴黎 中转", "CFRelay-DE 德国 法兰克福 中转", "CFRelay-NL 荷兰 阿姆斯特丹 中转", "CFRelay-CA 加拿大 蒙特利尔 中转"]
+  - name: "自动选择"
+    type: url-test
+    proxies: ["HK-Hy2 香港直连 最快", "HK-Reality 香港Vision 抗探测", "HK-WS 香港WS直连 通用", "HK-AnyTLS 香港AnyTLS 抗封锁", "CFRelay-SG 新加坡 中转", "CFRelay-KR 韩国 首尔 中转", "CFRelay-JP 日本 东京 中转", "CFRelay-US 美国 洛杉矶 中转", "CFRelay-FR 法国 巴黎 中转", "CFRelay-DE 德国 法兰克福 中转", "CFRelay-NL 荷兰 阿姆斯特丹 中转", "CFRelay-CA 加拿大 蒙特利尔 中转"]
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+  - name: "GPT 专用"
+    type: fallback
+    proxies: ["CFRelay-SG 新加坡 中转", "CFRelay-KR 韩国 首尔 中转", "CFRelay-JP 日本 东京 中转", "CFRelay-US 美国 洛杉矶 中转", "CFRelay-FR 法国 巴黎 中转", "CFRelay-DE 德国 法兰克福 中转", "CFRelay-NL 荷兰 阿姆斯特丹 中转", "CFRelay-CA 加拿大 蒙特利尔 中转"]
+    url: https://chatgpt.com/
+    interval: 300
+rules:
+  - MATCH,手动选择
