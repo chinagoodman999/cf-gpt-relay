@@ -1,9 +1,9 @@
 ---
-name: cf-gpt-relay
+name: vpn-egress-skill
 description: 搭建「本地 → 自有 VPS → Cloudflare Worker → ProxyIP」的多国出口代理链路，绕开按地区封锁的站点（如 chatgpt.com 对香港 IP 返回 403）。适用于自建代理已能连通但目标站点 403、需要在不增加 VPS 的情况下切换多个国家出口、或本地 DNS 被污染导致 Workers 域名直连超时的场景。Build a local→VPS→Cloudflare Worker→ProxyIP proxy chain for multi-country egress, to bypass region-blocked sites (e.g. chatgpt.com returning 403 on Hong Kong IPs).
 ---
 
-# CF GPT Relay · CF 多国出口中转
+# VPN Egress Skill · 多国出口中转 / Multi-Country Egress
 
 ## 0. 这个技能解决什么问题 / What this skill solves
 
