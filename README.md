@@ -1,4 +1,4 @@
-# CF GPT Relay
+# VPN Egress Skill
 
 **用 Cloudflare Workers 给你的自建代理加一个「多国出口」层，解决「连得上但目标站点按地区封锁」的问题。**
 
